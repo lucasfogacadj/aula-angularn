@@ -2,6 +2,26 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
 
+## Comandos do terminal
+
+Comandos principais para rodar e validar o projeto:
+
+```bash
+npm install
+npm start
+npm run api
+npm run build
+npm run test
+npm run watch
+```
+
+- `npm install`: instala as dependências.
+- `npm start`: inicia o Angular em `http://localhost:4200`.
+- `npm run api`: inicia o `json-server` em `http://localhost:3000`.
+- `npm run build`: gera o build de produção em `dist/`.
+- `npm run test`: executa os testes unitários.
+- `npm run watch`: build contínuo em modo de desenvolvimento.
+
 ## Development server
 
 To start a local development server, run:

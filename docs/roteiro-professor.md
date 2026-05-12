@@ -26,6 +26,26 @@ npm start -- --port 4201
 
 ---
 
+## Comandos do terminal (scripts do projeto)
+
+```bash
+npm install
+npm start
+npm run api
+npm run build
+npm run test
+npm run watch
+```
+
+- `npm install`: instala as dependências.
+- `npm start`: inicia o Angular em `http://localhost:4200`.
+- `npm run api`: inicia o `json-server` em `http://localhost:3000`.
+- `npm run build`: gera o build de produção em `dist/`.
+- `npm run test`: executa os testes unitários.
+- `npm run watch`: build contínuo em modo de desenvolvimento.
+
+---
+
 ## 1) Estrutura de API fake (`db.json`)
 
 Crie/garanta o arquivo abaixo:
