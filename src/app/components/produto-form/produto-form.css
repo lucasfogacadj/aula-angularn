@@ -29,7 +29,6 @@ textarea {
 }
 
 button {
-  width: fit-content;
   padding: 10px 14px;
   border: 0;
   border-radius: 6px;
@@ -37,4 +36,14 @@ button {
   color: #fff;
   font-weight: 700;
   cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.button-secondary {
+  background: #64748b;
 }

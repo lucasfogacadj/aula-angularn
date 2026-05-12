@@ -34,3 +34,7 @@ button {
   color: #fff;
   cursor: pointer;
 }
+
+.button-danger {
+  background: #dc2626;
+}

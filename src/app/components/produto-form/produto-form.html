@@ -1,20 +1,36 @@
-<section class="card">
-    <h2>{{ title }}</h2>
+<section class="card" id="formulario">
+  <h2>{{ titulo }}</h2>
 
-    <form class="form">
-        <label>
-            Nome
-            <input type="text" placeholder="Ex: Notebook Dell"/>
-        </label>
-        <label>
-            Descrição
-            <input placeholder="Ex: Notebook Dell Inspiron 15"/>
-        </label>
-        <label>
-            Preco
-            <input type="number" placeholder="3500"/>
-        </label>
-        <button type="button" (click)="salvar()">Cadastrar</button>
-    </form>
+  <form class="form" (ngSubmit)="salvar()">
+    <label>
+      Nome
+      <input type="text" name="nome" placeholder="Ex: Notebook Dell" [(ngModel)]="produto.nome" />
+    </label>
+    <label>
+      Descrição
+      <input
+        name="descricao"
+        placeholder="Ex: Notebook Dell Inspiron 15"
+        [(ngModel)]="produto.descricao"
+      />
+    </label>
+    <label>
+      Preço
+      <input
+        type="number"
+        name="preco"
+        step="0.01"
+        placeholder="3500"
+        [(ngModel)]="produto.preco"
+      />
+    </label>
 
+    <div class="actions">
+      <button type="submit">{{ produtoEditandoId ? 'Atualizar' : 'Cadastrar' }}</button>
+
+      @if (produtoEditandoId) {
+        <button type="button" class="button-secondary" (click)="cancelar()">Cancelar</button>
+      }
+    </div>
+  </form>
 </section>
