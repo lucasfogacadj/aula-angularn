@@ -1,8 +1,6 @@
 <section class="card">
     <h2>Produtos cadastrados</h2>
-    @if (produtos.length === 0){
-        <p>Nenhum produto cadastrado.</p>
-    } @else {
+    @if(produtos.length > 0 && !carregando) {
         <table>
             <thead>
                 <tr>
@@ -29,5 +27,11 @@
                 }
             </tbody>
         </table>
+    }
+     @if(carregando) {
+        <p>Carregando produtos...</p>
+    }
+    @if (produtos.length === 0 && !carregando) {
+        <p>Nenhum produto cadastrado.</p>
     }
 </section>

@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
+import { Produto } from '../../models/produto';
+import { ProdutoService } from '../../services/produto.service';
 
 @Component({
   selector: 'app-produto-list',
@@ -8,18 +10,26 @@ import { CurrencyPipe } from '@angular/common';
   styleUrl: './produto-list.css',
 })
 export class ProdutoList {
-  produtos = [
-    {
-      id: 1,
-      nome:"Notebook Dell",
-      descricao:"Notebook Dell Inspiron 15",
-      preco: 2500
-    },
-    {
-      id: 2,
-      nome:"Mouse Logitech",
-      descricao:"Mouse sem fio",
-      preco: 450
-    }
-  ]
+  private readonly produtosService = inject(ProdutoService);
+  produtos : Produto[] = [];
+  carregando: boolean = false;
+ 
+  ngOnInit() {
+    this.corregarProdutos();
+  }
+
+  corregarProdutos() : void{
+    this.carregando = true;
+    this.produtosService.listar().subscribe({
+      next: (dados) => { 
+        this.produtos = dados;
+        this.carregando = false;
+      },
+      error: (erro) => 
+        {
+          console.error('Erro ao carregar produtos:', erro)
+          this.carregando = false;
+        }
+    })
+  }
 }
