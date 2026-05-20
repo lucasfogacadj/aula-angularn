@@ -20,8 +20,8 @@
                     <td> {{ produto.descricao }}</td>
                     <td> {{ produto.preco | currency: 'BRL'}}</td>
                     <td>
-                        <button type="button">Editar</button>
-                        <button type="button">Excluir</button>
+                        <button type="button" (click)="editar(produto)">Editar</button>
+                        <button type="button" (click)="excluir(produto)">Excluir</button>
                     </td>
                     </tr>
                 }
